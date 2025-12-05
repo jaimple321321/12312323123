@@ -2,92 +2,131 @@ package project5;
 import java.util.*;
 
 
-//
- // Generic Binary Search Tree (BST) storing elements in BST default order(By alphabet).
- //
- // Those variables and methods are defaults methods of BST<E> class.
- // - add(E), remove(E)
- // - contains(Object)
- // - iterator()
- // - get(int)
- // - first(), last(), floor(E), ceiling(E), lower(E), higher(E)
- // - toStringTreeFormat()
- //
- // Now is the local variables and methods I customized for this project.
- //
- // Height Variables:
- // - empty tree height = 0
- // - leaf height = 1
- // Three different iterator algorithms.
- // And toString parts.
- // Many exceptions throwing(I am not really understand whether
- // some situation need to return false or throw some exception.)
- //
- // @param <E> element type
- // Customizor ChenyuWang251130
+/**
+ * Generic Binary Search Tree (BST) storing elements in default sorted order.
+ * <p>
+ * Includes basic tree operations, multiple iterator strategies, height helpers,
+ * and pretty-print functionality. Height uses the convention empty tree = 0 and
+ * leaf = 1.
+ * </p>
+ *
+ * @param <E> element type
+ */
 public class BST<E extends Comparable<? super E>> implements Iterable<E> {
 
     // Tree node .
+    /**
+     * Tree node container for element data and child references.
+     */
     protected static class Node<E> {
         E data;
         Node<E> left, right;
-        // Store element value in a new node.
+
+        /**
+         * Store element value in a new node.
+         *
+         * @param data element to store in the node
+         */
         Node(E data) { this.data = data; }
     }
 
     protected Node<E> root;
     protected int size;
 
-    // Constructs an empty BST.
+    /**
+     * Constructs an empty BST.
+     */
     public BST() {
         root = null;
         size = 0;
     }
 
-    // Constructs a BST by inserting all items from a collection (in iteration order).
+    /**
+     * Constructs a BST by inserting all items from a collection in iteration order.
+     *
+     * @param data collection of elements to insert
+     * @throws IllegalArgumentException if {@code data} is {@code null}
+     */
     public BST(Collection<? extends E> data) {
         this();
         if (data == null) throw new IllegalArgumentException("data is null");
         for (E e : data) add(e);
     }
 
-    // Constructs a BST by inserting all items from an array.
+    /**
+     * Constructs a BST by inserting all items from an array.
+     *
+     * @param data array of elements to insert
+     * @throws IllegalArgumentException if {@code data} is {@code null}
+     */
     public BST(E[] data) {
         this();
         if (data == null) throw new IllegalArgumentException("data is null");
         for (E e : data) add(e);
     }
 
-    // Return number of elements in the tree.
+    /**
+     * Returns the number of elements in the tree.
+     *
+     * @return element count
+     */
     public int size() { return size; }
-    // Check whether the tree has no elements.
+    /**
+     * Checks whether the tree has no elements.
+     *
+     * @return {@code true} if the tree is empty; otherwise {@code false}
+     */
     public boolean isEmpty() { return size == 0; }
 
-    // Clears the tree.
+    /**
+     * Removes all nodes from the tree.
+     */
     public void clear() {
         root = null;
         size = 0;
     }
 
-    //
-     // Height of the tree.
+    /**
+     * Computes the height of the entire tree where an empty tree has height 0 and a leaf has height 1.
+     *
+     * @return height of the tree
+     */
     public int height() { return height(root); }
 
-    // Alias for older code that used "depth" as height.
+    /**
+     * Alias for the {@link #height()} method to preserve older API usage.
+     *
+     * @return height of the tree
+     */
     public int depth() { return height(); }
 
-    // Compute height for the given subtree.
+    /**
+     * Computes the height for a given subtree.
+     *
+     * @param n subtree root
+     * @return height of the subtree
+     */
     protected int height(Node<E> n) {
         if (n == null) return 0;
         return 1 + Math.max(height(n.left), height(n.right));
     }
 
-    // Returns root element data (null if empty).
+    /**
+     * Retrieves the data stored at the root node.
+     *
+     * @return root element data, or {@code null} if the tree is empty
+     */
     public E getRoot() {
         return root == null ? null : root.data;
     }
 
-    // Adds item; returns true if inserted, false if it was already present.
+    /**
+     * Adds an item to the tree if absent.
+     *
+     * @param item element to insert
+     * @return {@code true} if the element was inserted; {@code false} if it was already present
+     * @throws IllegalArgumentException if {@code item} is {@code null}
+     */
     public boolean add(E item) {
         if (item == null) throw new IllegalArgumentException("item is null");
 
@@ -119,7 +158,13 @@ public class BST<E extends Comparable<? super E>> implements Iterable<E> {
         }
     }
 
-    // Check whether the tree contains the provided object.
+    /**
+     * Checks whether the tree contains the provided object.
+     *
+     * @param o object to search for
+     * @return {@code true} if present; otherwise {@code false}
+     * @throws NullPointerException if {@code o} is {@code null}
+     */
     public boolean contains(Object o) {
         //if (o == null) return false;
         if (o == null) throw new NullPointerException();
@@ -146,7 +191,13 @@ public class BST<E extends Comparable<? super E>> implements Iterable<E> {
         return false;
     }
 
-    // Removes item; returns true if removed.
+    /**
+     * Removes an item from the tree if it exists.
+     *
+     * @param item element to remove
+     * @return {@code true} if the element was removed; otherwise {@code false}
+     * @throws IllegalArgumentException if {@code item} is {@code null}
+     */
     public boolean remove(E item) {
         if (item == null) throw new IllegalArgumentException("item is null");
         boolean[] removed = new boolean[] { false };
@@ -155,7 +206,14 @@ public class BST<E extends Comparable<? super E>> implements Iterable<E> {
         return removed[0];
     }
 
-    // Internal recursive remove helper.
+    /**
+     * Internal recursive helper to remove a node matching the given item.
+     *
+     * @param node  current subtree root
+     * @param item  element to remove
+     * @param removed flag to indicate successful removal
+     * @return updated subtree root after removal
+     */
     private Node<E> remove(Node<E> node, E item, boolean[] removed) {
         if (node == null) return null;
 
@@ -189,7 +247,13 @@ public class BST<E extends Comparable<? super E>> implements Iterable<E> {
         return node;
     }
 
-    // Returns the in-order element at 0-based index.
+    /**
+     * Returns the in-order element at the specified 0-based index.
+     *
+     * @param index position within in-order traversal
+     * @return element located at the given index
+     * @throws IndexOutOfBoundsException if the index is out of range
+     */
     public E get(int index) {
         if (index < 0 || index >= size) {
             throw new IndexOutOfBoundsException("index: " + index + ", size: " + size);
@@ -212,7 +276,12 @@ public class BST<E extends Comparable<? super E>> implements Iterable<E> {
         throw new IllegalStateException("Traversal failed");
     }
 
-    // Smallest element.
+    /**
+     * Retrieves the smallest element in the tree.
+     *
+     * @return minimum element
+     * @throws NoSuchElementException if the tree is empty
+     */
     public E first() {
         if (root == null) throw new NoSuchElementException();
         Node<E> curr = root;
@@ -220,7 +289,12 @@ public class BST<E extends Comparable<? super E>> implements Iterable<E> {
         return curr.data;
     }
 
-    // Largest element.
+    /**
+     * Retrieves the largest element in the tree.
+     *
+     * @return maximum element
+     * @throws NoSuchElementException if the tree is empty
+     */
     public E last() {
         if (root == null) throw new NoSuchElementException();
         Node<E> curr = root;
@@ -228,7 +302,13 @@ public class BST<E extends Comparable<? super E>> implements Iterable<E> {
         return curr.data;
     }
 
-    // Greatest element <= key (or null if none).
+    /**
+     * Finds the greatest element less than or equal to the given key.
+     *
+     * @param key search key
+     * @return floor element, or {@code null} if none exists
+     * @throws IllegalArgumentException if {@code key} is {@code null}
+     */
     public E floor(E key) {
         if (key == null) throw new IllegalArgumentException("key is null");
         Node<E> curr = root;
@@ -246,7 +326,13 @@ public class BST<E extends Comparable<? super E>> implements Iterable<E> {
         return ans;
     }
 
-    // Smallest element >= key (or null if none).
+    /**
+     * Finds the smallest element greater than or equal to the given key.
+     *
+     * @param key search key
+     * @return ceiling element, or {@code null} if none exists
+     * @throws IllegalArgumentException if {@code key} is {@code null}
+     */
     public E ceiling(E key) {
         if (key == null) throw new IllegalArgumentException("key is null");
         Node<E> curr = root;
@@ -264,7 +350,13 @@ public class BST<E extends Comparable<? super E>> implements Iterable<E> {
         return ans;
     }
 
-    // Greatest element strictly < key (or null if none).
+    /**
+     * Finds the greatest element strictly less than the given key.
+     *
+     * @param key search key
+     * @return lower element, or {@code null} if none exists
+     * @throws IllegalArgumentException if {@code key} is {@code null}
+     */
     public E lower(E key) {
         if (key == null) throw new IllegalArgumentException("key is null");
         Node<E> curr = root;
@@ -281,7 +373,13 @@ public class BST<E extends Comparable<? super E>> implements Iterable<E> {
         return ans;
     }
 
-    // Smallest element strictly > key (or null if none).
+    /**
+     * Finds the smallest element strictly greater than the given key.
+     *
+     * @param key search key
+     * @return higher element, or {@code null} if none exists
+     * @throws IllegalArgumentException if {@code key} is {@code null}
+     */
     public E higher(E key) {
         if (key == null) throw new IllegalArgumentException("key is null");
         Node<E> curr = root;
@@ -298,36 +396,64 @@ public class BST<E extends Comparable<? super E>> implements Iterable<E> {
         return ans;
     }
 
-    //@Override
-    // Provide an inorder iterator by default.
+    /**
+     * Provides an inorder iterator over the tree.
+     *
+     * @return inorder iterator
+     */
     public Iterator<E> iterator() {
         return new InOrderIterator<>(root);
     }
 
-    // Three different iterator orders. Default: inorder.
+    /**
+     * Returns an inorder iterator (alias of {@link #iterator()}).
+     *
+     * @return inorder iterator
+     */
     public Iterator<E> inorderIterator() {
         return iterator();
     }
 
-    // Build a preorder iterator over the tree.
+    /**
+     * Builds a preorder iterator over the tree.
+     *
+     * @return preorder iterator
+     */
     public Iterator<E> preorderIterator() {
         return new PreIterator<>(root);
     }
 
-    // Build a postorder iterator over the tree.
+    /**
+     * Builds a postorder iterator over the tree.
+     *
+     * @return postorder iterator
+     */
     public Iterator<E> postorderIterator() {
         return new PostIterator<>(root);
     }
 
+    /**
+     * Iterator implementation for inorder traversal.
+     *
+     * @param <E> element type
+     */
     private static class InOrderIterator<E> implements Iterator<E> {
         private final Stack<Node<E>> st = new Stack<>();
 
-        // Prepare stack with the leftmost path from root.
+        /**
+         * Prepare stack with the leftmost path from root.
+         *
+         * @param root traversal root
+         */
         public InOrderIterator(Node<E> root) {
             pushLeft(root);
         }
 
-        // Push all left children for continued traversal.
+        /**
+         * Push all left children for continued traversal.
+         *
+         * @param n node to descend from
+         */
         private void pushLeft(Node<E> n) {
             while (n != null) {
                 st.push(n);
@@ -335,13 +461,22 @@ public class BST<E extends Comparable<? super E>> implements Iterable<E> {
             }
         }
 
-        // Determine if more nodes remain.
+        /**
+         * Determines if more nodes remain in the traversal.
+         *
+         * @return {@code true} if another element exists; otherwise {@code false}
+         */
         @Override
         public boolean hasNext() {
             return !st.isEmpty();
         }
 
-        // Visit the next node in inorder sequence.
+        /**
+         * Visits the next node in inorder sequence.
+         *
+         * @return next element in traversal
+         * @throws NoSuchElementException if no elements remain
+         */
         @Override
         public E next() {
             if (!hasNext()) throw new NoSuchElementException();
@@ -351,22 +486,38 @@ public class BST<E extends Comparable<? super E>> implements Iterable<E> {
         }
     }
 
+    /**
+     * Iterator implementation for preorder traversal.
+     *
+     * @param <E> element type
+     */
     private static class PreIterator<E> implements Iterator<E> {
         private final Stack<Node<E>> st = new Stack<>();
 
-        // Start preorder traversal from the root if present.
+        /**
+         * Starts preorder traversal from the provided root.
+         *
+         * @param root traversal root
+         */
         public PreIterator(Node<E> root) {
             if (root != null) st.push(root);
         }
 
-        // Check if more nodes are queued.
-        //@Override
+        /**
+         * Checks if more nodes are queued.
+         *
+         * @return {@code true} if traversal has more elements; otherwise {@code false}
+         */
         public boolean hasNext() {
             return !st.isEmpty();
         }
 
-        // Return next node in preorder order.
-        //@Override
+        /**
+         * Returns the next node in preorder order.
+         *
+         * @return next element in traversal
+         * @throws NoSuchElementException if traversal is exhausted
+         */
         public E next() {
             if (!hasNext()) throw new NoSuchElementException();
             Node<E> n = st.pop();
@@ -376,10 +527,19 @@ public class BST<E extends Comparable<? super E>> implements Iterable<E> {
         }
     }
 
+    /**
+     * Iterator implementation for postorder traversal.
+     *
+     * @param <E> element type
+     */
     private static class PostIterator<E> implements Iterator<E> {
         private final Stack<Node<E>> out = new Stack<>();
 
-        // Prepare a postorder traversal list using two stacks.
+        /**
+         * Prepares a postorder traversal list using two stacks.
+         *
+         * @param root traversal root
+         */
         public PostIterator(Node<E> root) {
             if (root == null) return;
             Stack<Node<E>> st = new Stack<>();
@@ -392,14 +552,21 @@ public class BST<E extends Comparable<? super E>> implements Iterable<E> {
             }
         }
 
-        // Confirm whether traversal output remains.
-        //@Override
+        /**
+         * Confirms whether traversal output remains.
+         *
+         * @return {@code true} if more elements are available; otherwise {@code false}
+         */
         public boolean hasNext() {
             return !out.isEmpty();
         }
 
-        // Pop the next node in postorder sequence.
-        //@Override
+        /**
+         * Pops the next node in postorder sequence.
+         *
+         * @return next element in traversal
+         * @throws NoSuchElementException if traversal is exhausted
+         */
         public E next() {
             if (!hasNext()) throw new NoSuchElementException();
             return out.pop().data;
@@ -408,9 +575,11 @@ public class BST<E extends Comparable<? super E>> implements Iterable<E> {
 
 
 
-    //
-     // Empty tree is printed as "[]" not null.
-    //@Override
+    /**
+     * Returns the tree contents in-order using list notation. Empty tree is "[]".
+     *
+     * @return string representation of the tree
+     */
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("[");
@@ -423,9 +592,12 @@ public class BST<E extends Comparable<? super E>> implements Iterable<E> {
         return sb.toString();
     }
 
-    //
-     // Structural equality.
-    //@Override
+    /**
+     * Determines structural equality with another BST.
+     *
+     * @param obj other object to compare
+     * @return {@code true} if structurally equal; otherwise {@code false}
+     */
     public boolean equals(Object obj) {
         if (this == obj) return true;
         if (!(obj instanceof BST<?> other)) return false;
@@ -433,7 +605,13 @@ public class BST<E extends Comparable<? super E>> implements Iterable<E> {
         return equalsNodes(this.root, other.root);
     }
 
-    // Compare two nodes recursively for structural equality.
+    /**
+     * Compares two nodes recursively for structural equality.
+     *
+     * @param a first node
+     * @param b second node
+     * @return {@code true} if both subtrees are equal; otherwise {@code false}
+     */
     private boolean equalsNodes(Node<E> a, Node<?> b) {
         if (a == null || b == null) return a == b;
         try {
@@ -444,13 +622,21 @@ public class BST<E extends Comparable<? super E>> implements Iterable<E> {
         return equalsNodes(a.left, b.left) && equalsNodes(a.right, b.right);
     }
 
-    //@Override
-    //The hashCode part is referenced from BST standard class.
+    /**
+     * Computes the hash code for the entire tree.
+     *
+     * @return hash code for the tree
+     */
     public int hashCode() {
         return hashNode(root);
     }
 
-    // Compute a combined hash for the subtree.
+    /**
+     * Computes a combined hash for the subtree.
+     *
+     * @param n subtree root
+     * @return hash code for the subtree
+     */
     private int hashNode(Node<E> n) {
         if (n == null) return 0;
         int h = 1;
@@ -460,17 +646,26 @@ public class BST<E extends Comparable<? super E>> implements Iterable<E> {
         return h;
     }
 
-    //
-     // Returns a multi-line, human-readable tree representation.
-     // Convention: right subtree printed first (on top), then node, then left.
-     // Each depth level indents by 4 spaces.
+    /**
+     * Returns a multi-line, human-readable tree representation. The right subtree
+     * is printed first (on top), followed by the node, then the left subtree. Each
+     * depth level indents by four spaces.
+     *
+     * @return pretty-printed tree representation
+     */
     public String toStringTreeFormat() {
         StringBuilder sb = new StringBuilder();
         toStringTreeFormat(root, 0, sb);
         return sb.toString();
     }
 
-    // Helper to format a subtree with indentation.
+    /**
+     * Helper to format a subtree with indentation.
+     *
+     * @param node  current node to format
+     * @param depth indentation depth
+     * @param sb    builder collecting the formatted output
+     */
     private void toStringTreeFormat(Node<E> node, int depth, StringBuilder sb) {
         if (node == null) return;
         toStringTreeFormat(node.right, depth + 1, sb);
