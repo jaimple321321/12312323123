@@ -7,7 +7,11 @@ import java.io.*;
 // Entry point wrapper to read maze data and print deepest routes.
 // Author ChenyuWang251130
      public class BinaryTreeMaze {
-    // Launch the maze program with a single input file argument.
+    /**
+     * Launches the maze program with a single input file argument.
+     *
+     * @param args command-line arguments containing the input file path
+     */
     public static void main(String[] args) {
 
         // If bad args, still match the required error format as closely as possible

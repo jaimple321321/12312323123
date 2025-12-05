@@ -5,32 +5,53 @@ import java.util.*;
 // Functions associated to Hero's status: the calculation
 // of HP(movement) and the modification of HP.
 // Author ChenyuWang251130
+/**
+ * Tracks the hero's health throughout maze traversal.
+ */
 public class Hero{
      // Record the current HP
      // It will decreases before moving.
     private int hp;
 
     // Default HP is zero, but we never use it.
-    // Create a hero with zero starting health.
+    /**
+     * Creates a hero with zero starting health.
+     */
     public Hero(){
         hp = 0;
     }
 
-    // Increase current health by the given loot value.
+    /**
+     * Increases current health by the given loot value.
+     *
+     * @param loot health to gain
+     */
     public void getHP(int loot){
         this.hp += loot;
     }
 
-    // Read current health value.
+    /**
+     * Reads current health value.
+     *
+     * @return current health
+     */
     public int HP() { return hp; }
 
 
-    // Copy a new hero object.
-    // Create a copy of another hero's health status.
+    /**
+     * Creates a copy of another hero's health status.
+     *
+     * @param other hero to copy
+     */
     public Hero(Hero other) { this.hp = other.hp; }
 
 
-    // Spend one health to travel and gain the child's health if still alive.
+    /**
+     * Spends one health to travel and gain the destination node's health if still alive.
+     *
+     * @param det destination maze node
+     * @return {@code true} if the hero survives the move; otherwise {@code false}
+     */
     public boolean travel(MazeNode det){
         hp -= 1;           // Pay
         if(hp < 0) return false;
